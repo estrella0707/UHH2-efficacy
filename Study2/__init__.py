@@ -126,6 +126,7 @@ class Player(BasePlayer):
     )
 
     # Manipulation check question
+    control_crime = models.IntegerField(choices=range(1, 8))
     control_overall = models.IntegerField(choices=range(1, 8))
     scared = likert1('Scared')
     nervous = likert1('Nervous')
@@ -240,8 +241,8 @@ class Info4(Page):
     @staticmethod
     def vars_for_template(player):
         image = {
-            'blame': 'crime/blame1.JPG',
-            'nonblame': 'crime/nonblame1.JPG'
+            'blame': 'crime/blame1.jpg',
+            'nonblame': 'crime/nonblame1.jpg'
         }
         return {
             'image': image.get(player.treatment),
@@ -256,8 +257,8 @@ class Info5(Page):
     @staticmethod
     def vars_for_template(player):
         image = {
-            'blame': 'crime/blame2.JPG',
-            'nonblame': 'crime/nonblame2.JPG'
+            'blame': 'crime/blame2.jpg',
+            'nonblame': 'crime/nonblame2.jpg'
         }
         return {
             'image': image.get(player.treatment),
@@ -266,7 +267,7 @@ class Info5(Page):
 
 class Control(Page):
     form_model = 'player'
-    form_fields = ['control_overall']
+    form_fields = ['control_crime', 'control_overall']
 
 
 class Emotion(Page):
